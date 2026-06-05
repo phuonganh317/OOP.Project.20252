@@ -2,6 +2,7 @@ package application;
 
 public final class AssetPaths {
     public static final String UI_HOME = "ui/home.png";
+    public static final String UI_INSTRUCTION = "ui/instruction.png";
     public static final String UI_WIN_LEVEL_1 = "ui/win_lv1.png";
     public static final String UI_WIN_LEVEL_2 = "ui/win_lv2.png";
     public static final String UI_WIN_LEVEL_3 = "ui/win_lv3.png";
