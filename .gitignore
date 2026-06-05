@@ -1,0 +1,49 @@
+# Java / Maven build output
+target/
+bin/
+*.class
+
+# Logs and crash reports
+*.log
+hs_err_pid*.log
+replay_pid*.log
+
+# IDE / editor
+.vscode/
+.idea/
+*.iml
+.project
+.classpath
+.settings/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Maven local/cache/download artifacts
+.mvn/wrapper/maven-wrapper.jar
+maven.zip
+
+# Large/generated archives
+*.zip
+*.rar
+*.7z
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.swp
+
+# LibGDX / native temporary files
+*.dll
+*.so
+*.dylib
+
+# Optional: keep generated classes out of git
+Level_3/target/
+Level_3/bin/
+
+# Optional: if Maven portable is too large and can be downloaded again
+Level_3/maven/
