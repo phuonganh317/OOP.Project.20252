@@ -19,6 +19,8 @@ public class ForegroundElement {
     public void draw(SpriteBatch batch) {
         batch.draw(texture, x, y, width, height);
     }
+    
+    public float getY() { return y; }
 
     public void dispose() {
         if (texture != null) texture.dispose();

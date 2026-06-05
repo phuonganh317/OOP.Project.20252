@@ -75,7 +75,7 @@ Nguoi choi **thua** khi xay ra mot trong cac truong hop:
 OOP.20252_project-main/
 |-- RUN_SHADOW_SHOOTER.bat        # File chay duy nhat tu thu muc goc
 |-- SHADOW_SHOOTER_GUIDE.md       # Tai lieu huong dan nay
-|-- Level_3/                      # Ban game chinh nen dung de nop/chay
+|-- Level_3/                      # Ban game chinh moi, da bo sung lai logic can thiet tu Level_3_old
 |   |-- pom.xml                   # Cau hinh Maven + LibGDX
 |   |-- run.bat                   # Script build va chay game trong Level_3
 |   |-- libs/                     # Mot so thu vien jar duoc luu kem
@@ -100,6 +100,7 @@ OOP.20252_project-main/
 |   |   |-- ui/                   # Home, win level, lose screen
 |   |   |-- backgrounds/          # Background rieng tung level
 |   |   |-- enemies/              # GIF goc va spritesheet quái di chuyen
+|   |   |-- pickups/              # Quai nhay du cong dan Level 2
 |   |   |-- sounds/
 |   |   |-- textures/
 |-- archive/legacy/               # Code prototype cu duoc giu lai de tham khao
@@ -153,11 +154,13 @@ maven\apache-maven-3.9.6\bin\mvn.cmd exec:java -Dexec.mainClass="application.Des
 - `Level3Screen.java`: them timer 120 giay, het gio se thua.
 - `ShadowShooterGame.java`: gom dieu huong man hinh vao mot controller trung tam va tri hoan dispose screen cu bang `Gdx.app.postRunnable`, tranh crash native khi het dan/thang/thua.
 - `HomeScreen.java`, `CongratulationsScreen.java`, `GameOverScreen.java`: dung anh UI moi lam background va dat hitbox vo hinh tren cac nut co san trong anh.
-- `Monster.java`, `Monster2.java`: quái thường dùng spritesheet mới tạo từ `enemies/mgo_left.gif` và `enemies/mgo_right.gif`.
+- `Monster.java`: giu core visual goc cua folder `Level_3` moi; constructor Level 1 van dung sprite goc `south-east.png` / `south-west.png`.
+- `Monster2.java`: quái thường Level 2 dung spritesheet moi tao tu `enemies/mgo_left.gif` va `enemies/mgo_right.gif`.
 - `Level2Screen.java`: dung background moi `backgrounds/level2_bg.png`.
 - `RUN_SHADOW_SHOOTER.bat`: file chay duy nhat tu thu muc goc.
 - `SHADOW_SHOOTER_GUIDE.md`: tai lieu mo ta cau truc va cach chay.
 - `archive/legacy`: luu cac prototype cu de root folder gon hon.
+- `Level_3_old`: ban backup cu da duoc port cac component can thiet sang `Level_3`; co the xoa sau khi ban chay kiem tra.
 
 ## 8. Ghi chu ve to chuc OOP
 

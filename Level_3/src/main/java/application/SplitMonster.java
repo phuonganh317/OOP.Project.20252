@@ -7,7 +7,7 @@ import com.badlogic.gdx.utils.Array;
 /**
  * Quái Phân Thân – Level 3
  * Khi bị bắn trúng lần đầu, tách thành 2 quái thường.
- * Sử dụng animation quái thường của Monster.
+ * Sử dụng lại texture của Monster (south-east / south-west).
  */
 public class SplitMonster extends Monster {
 
@@ -19,14 +19,14 @@ public class SplitMonster extends Monster {
     public SplitMonster(float startX, float startY) {
         super(startX, startY);
         // Phân thân trông khác: màu thanh máu cam, máu ít hơn
-        this.maxHp   = 3f;
-        this.hp      = 3f;
+        this.maxHp   = 5f;
+        this.hp      = 5f;
         this.hpColor = Color.ORANGE;
         // Nhanh hơn quái thường một chút để gây áp lực
         this.speed   = MathUtils.random(110f, 220f);
-        // Kích thước hơi lớn hơn quái thường để dễ nhận ra.
-        this.width   = 230f;
-        this.height  = 250f;
+        // Kích thước hơi lớn hơn để dễ nhận ra
+        this.width   = 115f;
+        this.height  = 125f;
         this.bounds.setSize(width, height);
     }
 

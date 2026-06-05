@@ -37,6 +37,7 @@ public class CongratulationsScreen implements Screen {
         inputDelayTimer += delta;
         Gdx.gl.glClearColor(0, 0.2f, 0, 1);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+        ScreenRenderUtils.prepareFullScreen(batch);
 
         if (inputDelayTimer > 0.5f && Gdx.input.justTouched()) {
             float y = Gdx.graphics.getHeight() - Gdx.input.getY();
