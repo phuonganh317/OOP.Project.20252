@@ -38,9 +38,7 @@ public class Level3Screen implements Screen {
 
     private Texture backgroundTexture;
 
-    private ForegroundElement fgWall;
     private ForegroundElement fgBoxes;
-    private ForegroundElement fgWheels;
 
     private Array<Monster>      monstersBack;   
     private Array<Monster>      monstersMid;    
@@ -61,9 +59,6 @@ public class Level3Screen implements Screen {
 
     private static final Rectangle OBS_BOX_LEFT  = new Rectangle(260f, 142f, 130f, 150f);
     private static final Rectangle OBS_BOXES_MID = new Rectangle(390f, 142f, 245f, 170f);
-    private static final Rectangle OBS_WHEELS    = new Rectangle(680f, 130f, 215f, 135f);
-    private static final Rectangle OBS_HYDRANT   = new Rectangle(366f, 126f,  65f,  95f);
-    private static final float WALL_COLLISION_HEIGHT = 230f;
 
     private SceneManager      sceneManager;
     private PerspectiveCamera camera3D;
@@ -113,11 +108,9 @@ public class Level3Screen implements Screen {
 
         viewport = new FitViewport(W, H);
 
-        backgroundTexture = new Texture(Gdx.files.internal("City_ruin.png"));
+        backgroundTexture = new Texture(Gdx.files.internal(AssetPaths.BACKGROUND_LEVEL_3));
 
-        fgWall   = new ForegroundElement("wall1_crop.png",   0f,   0f, 960f, 456f);
         fgBoxes  = new ForegroundElement("boxes_crop.png",   0f, 142f, 960f, 294f);
-        fgWheels = new ForegroundElement("wheels_crop.png", 354f, 102f, 536f, 192f);
 
         monstersBack = new Array<>();
         monstersBack.add(new Monster( 30f, 240f));
@@ -279,13 +272,10 @@ public class Level3Screen implements Screen {
         for (Monster m : monstersBack)        m.draw(spriteBatch);
         for (SplitMonster sm : splitMonstersBack) sm.draw(spriteBatch);
 
-        fgWall.draw(spriteBatch);
-
         for (Monster m : monstersMid)         m.draw(spriteBatch);
         for (SplitMonster sm : splitMonstersMid)  sm.draw(spriteBatch);
 
         fgBoxes.draw(spriteBatch);
-        fgWheels.draw(spriteBatch);
 
         for (Monster m : monstersFront)       m.draw(spriteBatch);
         for (Monster child : spawnedChildren) child.draw(spriteBatch);
@@ -337,7 +327,7 @@ public class Level3Screen implements Screen {
         spriteBatch.begin();
         font.setColor(Color.WHITE);
 
-        font.draw(spriteBatch, "Quái: " + aliveMonsters + "/" + totalMonsters, 14f, H - 14f);
+        font.draw(spriteBatch, "Quai: " + aliveMonsters + "/" + totalMonsters, 14f, H - 14f);
 
         String lvlStr = "Level " + level;
         glyphLayout.setText(font, lvlStr);
@@ -356,7 +346,7 @@ public class Level3Screen implements Screen {
 
         if (hitHostageTimer > 0) {
             font.setColor(Color.BLUE);
-            String warn = "BẮN TRÚNG CON TIN! -10 HP";
+            String warn = "BAN TRUNG CON TIN! -10 HP";
             glyphLayout.setText(font, warn);
             font.draw(spriteBatch, warn, (W - glyphLayout.width) / 2f, H / 2f + 50f);
             font.setColor(Color.WHITE);
@@ -364,7 +354,7 @@ public class Level3Screen implements Screen {
 
         if (bossActive && boss.isAlive()) {
             font.setColor(Color.PURPLE);
-            String bossStr = "BOSS XUẤT HIỆN!";
+            String bossStr = "BOSS XUAT HIEN!";
             glyphLayout.setText(font, bossStr);
             font.draw(spriteBatch, bossStr, (W - glyphLayout.width) / 2f, H - 60f);
             font.setColor(Color.WHITE);
@@ -403,9 +393,7 @@ public class Level3Screen implements Screen {
         }
 
         boolean blockedByMidObs = OBS_BOX_LEFT.contains(aimX, aimY)
-                                || OBS_BOXES_MID.contains(aimX, aimY)
-                                || OBS_WHEELS.contains(aimX, aimY)
-                                || OBS_HYDRANT.contains(aimX, aimY);
+                                || OBS_BOXES_MID.contains(aimX, aimY);
 
         if (!blockedByMidObs) {
             for (Monster m : monstersMid) {
@@ -420,22 +408,18 @@ public class Level3Screen implements Screen {
             }
         }
 
-        boolean blockedByWall = (aimY < WALL_COLLISION_HEIGHT);
-
-        if (!blockedByWall) {
-            for (Monster m : monstersBack) {
-                if (m.isAlive() && m.getBounds().contains(aimX, aimY)) {
-                    if (m.hit(aimX, aimY)) { score += 10; return; }
-                }
+        for (Monster m : monstersBack) {
+            if (m.isAlive() && m.getBounds().contains(aimX, aimY)) {
+                if (m.hit(aimX, aimY)) { score += 10; return; }
             }
-            for (SplitMonster sm : splitMonstersBack) {
-                if (sm.isAlive() && sm.getBounds().contains(aimX, aimY)) {
-                    if (sm.hit(aimX, aimY)) { score += 20; return; }
-                }
+        }
+        for (SplitMonster sm : splitMonstersBack) {
+            if (sm.isAlive() && sm.getBounds().contains(aimX, aimY)) {
+                if (sm.hit(aimX, aimY)) { score += 20; return; }
             }
-            if (bossActive && boss.isAlive() && boss.getBounds().contains(aimX, aimY)) {
-                if (boss.hit(aimX, aimY)) { score += 50; return; }
-            }
+        }
+        if (bossActive && boss.isAlive() && boss.getBounds().contains(aimX, aimY)) {
+            if (boss.hit(aimX, aimY)) { score += 50; return; }
         }
     }
 
@@ -464,9 +448,7 @@ public class Level3Screen implements Screen {
         fontBig.dispose();
         backgroundTexture.dispose();
         sceneManager.dispose();
-        if (fgWall   != null) fgWall.dispose();
         if (fgBoxes  != null) fgBoxes.dispose();
-        if (fgWheels != null) fgWheels.dispose();
         for (Monster m : monstersBack)            m.dispose();
         for (Monster m : monstersMid)             m.dispose();
         for (Monster m : monstersFront)           m.dispose();

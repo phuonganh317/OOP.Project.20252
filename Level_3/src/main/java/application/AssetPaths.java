@@ -8,6 +8,7 @@ public final class AssetPaths {
     public static final String UI_LOSE = "ui/lose.png";
 
     public static final String BACKGROUND_LEVEL_2 = "backgrounds/level2_bg.png";
+    public static final String BACKGROUND_LEVEL_3 = "backgrounds/final_boss_scene.png";
 
     public static final String ENEMY_LEFT_SHEET = "enemies/mgo_left_sheet.png";
     public static final String ENEMY_RIGHT_SHEET = "enemies/mgo_right_sheet.png";

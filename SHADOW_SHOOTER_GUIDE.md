@@ -61,7 +61,8 @@ Nguoi choi **thua** khi xay ra mot trong cac truong hop:
 ### Level 3 - Final Ruins
 
 - Muc tieu: tran chien cuoi voi boss.
-- Ban do: `City_ruin.png`.
+- Ban do: `backgrounds/final_boss_scene.png`.
+- Chuong ngai vat hien thi/can dan: chi su dung `boxes_crop.png`.
 - Quai: quai thuong, quai phan than, con tin va boss.
 - Boss xuat hien khi so quai con lai duoi 5.
 - HP nguoi choi: 100.
