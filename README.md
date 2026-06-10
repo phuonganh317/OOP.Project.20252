@@ -136,4 +136,8 @@ OOP.20252_project-main/
 ## Tác giả
 
 Project môn OOP - Game **SHADOW SHOOTER**.
-Bùi Trần Phương Anh
+Bùi Trần Phương Anh - 202417227
+Trần Thảo Nguyên - 202417260
+Phạm Ngọc Minh - 202417252
+Lê Nguyễn Vĩnh Nam - 202416987
+Nguyễn Sĩ Thịnh - 202417045
